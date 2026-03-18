@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "MAFlow",
+  "version": "1.0",
+  "description": "My After Flow — 보낸 일, 그 다음까지 챙겨주는 체크리스트",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "icons": {
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
