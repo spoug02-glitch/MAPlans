@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "MAFlow",
+  "name": "MyAfterFlow",
   "version": "1.0",
   "description": "My After Flow — 보낸 일, 그 다음까지 챙겨주는 체크리스트",
+  "permissions": ["identity"],
   "chrome_url_overrides": {
     "newtab": "index.html"
   },

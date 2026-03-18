@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAFlow</title>
+<title>MyAfterFlow</title>
 <script src="react.js"></script>
 <script src="react-dom.js"></script>
 <style>
@@ -41,6 +41,7 @@ header{background:var(--surface);border-bottom:1px solid var(--border);padding:0
 /* ── Buttons ── */
 .btn{padding:8px 16px;border-radius:var(--rs);border:none;cursor:pointer;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
 .btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent-d)}
+.btn-green{background:#1aad5a;color:#fff}.btn-green:hover{background:#169149}
 .btn-ghost{background:none;border:1px solid var(--border);color:var(--text)}.btn-ghost:hover{background:var(--bg)}
 .btn-danger{background:var(--red-l);color:var(--red)}.btn-danger:hover{background:#ffd6d9}
 .btn-sm{padding:5px 10px;font-size:12px}
@@ -160,8 +161,9 @@ header{background:var(--surface);border-bottom:1px solid var(--border);padding:0
 /* ── Followup Config ── */
 .followup-config{background:var(--orange-l);border:1px solid #FFD4A8;border-radius:var(--rs);padding:14px;margin-top:-8px;margin-bottom:16px}
 .followup-config .form-group:last-child{margin-bottom:0}
-.followup-row{display:grid;grid-template-columns:1fr 160px;gap:10px}
-.followup-row .form-group{margin-bottom:0}
+.followup-row{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.followup-row>.form-group:first-child{flex:1;min-width:140px}
+.followup-row>.form-group{margin-bottom:0}
 
 /* ── Trigger Select ── */
 .trigger-options{display:flex;flex-direction:column;gap:8px}
@@ -256,6 +258,16 @@ header{background:var(--surface);border-bottom:1px solid var(--border);padding:0
 .noun-popup-row{display:flex;gap:6px;margin-top:8px}
 .noun-popup-input{flex:1;padding:6px 9px;border:1px solid var(--border);border-radius:6px;font-size:13px;outline:none;font-family:inherit}
 .noun-popup-input:focus{border-color:var(--accent)}
+
+/* ── User Avatar ── */
+.user-wrap{position:relative;flex-shrink:0}
+.user-avatar{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid transparent;transition:all .15s;letter-spacing:-.3px}
+.user-avatar:hover{border-color:var(--accent);filter:brightness(1.1)}
+.user-avatar.no-user{background:var(--bg);border:1px solid var(--border);color:var(--muted);font-size:14px}
+.user-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:var(--sh-md);z-index:300;min-width:210px}
+.user-dropdown-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px}
+.user-dropdown-email{font-size:11px;color:var(--muted);word-break:break-all;margin-bottom:12px}
+.user-dropdown-divider{height:1px;background:var(--border);margin-bottom:10px}
 .template-arrow{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
 .template-arrow-icon{color:var(--green);font-weight:700}
 .template-actions{display:flex;gap:4px;flex-shrink:0}
@@ -263,6 +275,51 @@ header{background:var(--surface);border-bottom:1px solid var(--border);padding:0
 .template-card:hover .template-action-btn{opacity:1}
 .template-action-btn:hover{background:var(--border);color:var(--text)}
 .rules-empty{text-align:center;padding:60px 20px;color:var(--muted)}
+
+/* ── Priority Chips ── */
+.priority-chips{display:flex;gap:8px;flex-wrap:wrap}
+.priority-chip{padding:6px 14px;border-radius:20px;border:2px solid var(--border);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;background:var(--surface);color:var(--muted)}
+.priority-chip:hover{border-color:#C9CDD4;color:var(--text)}
+.badge-repeat{background:#EEF4FF;color:#4B7BF5}
+
+/* ── Repeat Config ── */
+.repeat-config{display:flex;flex-direction:column;gap:5px}
+.repeat-option{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--rs);cursor:pointer;font-size:13px;transition:all .15s;user-select:none}
+.repeat-option.selected{border-color:var(--accent);background:var(--accent-l)}
+.repeat-option:hover:not(.selected){background:var(--bg)}
+.repeat-radio{font-size:11px;color:var(--accent);flex-shrink:0;width:14px}
+.repeat-n-display{font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:text;min-width:16px;text-align:center;padding:0 2px}
+.repeat-n-display.dimmed{color:var(--muted);font-weight:400;opacity:.65}
+.repeat-n-input{width:40px;border:none;border-bottom:2px solid var(--accent);background:transparent;font-size:13px;font-weight:700;color:var(--text);text-align:center;outline:none;padding:0 2px}
+.repeat-date-input{padding:4px 8px;border:1px solid var(--border);border-radius:var(--rs);font-size:12px;outline:none;font-family:inherit}
+.repeat-date-input:focus{border-color:var(--accent)}
+.repeat-end-group{margin-top:4px;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--rs)}
+.repeat-end-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}
+.repeat-end-options{display:flex;flex-direction:column;gap:4px}
+.repeat-end-option{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1.5px solid var(--border);border-radius:var(--rs);cursor:pointer;font-size:12px;transition:all .15s;background:var(--surface);user-select:none}
+.repeat-end-option.selected{border-color:var(--accent);background:var(--accent-l)}
+.repeat-end-option:hover:not(.selected){background:var(--bg)}
+
+/* ── Week Strip (HomeView) ── */
+.week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px}
+.week-day-btn{padding:8px 4px 6px;border-radius:var(--rs);border:1.5px solid var(--border);background:var(--surface);cursor:pointer;text-align:center;transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:2px}
+.week-day-btn:hover:not(.selected){background:var(--bg);border-color:#C9CDD4}
+.week-day-btn.today-day{border-color:var(--accent);background:var(--accent-l)}
+.week-day-btn.selected{background:var(--accent);border-color:var(--accent);color:#fff}
+.week-day-name{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;opacity:.75}
+.week-day-num{font-size:18px;font-weight:800;line-height:1}
+.week-day-dot-wrap{height:5px;display:flex;align-items:center;justify-content:center}
+.week-day-dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.week-day-btn.selected .week-day-dot{background:rgba(255,255,255,.8)}
+
+/* ── Upcoming Section ── */
+.upcoming-section{margin-top:24px}
+.upcoming-list{display:flex;flex-direction:column;gap:6px}
+.upcoming-item{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--rs);cursor:pointer;transition:all .15s}
+.upcoming-item:hover{border-color:#C9CDD4;box-shadow:var(--sh)}
+.upcoming-date-badge{font-size:11px;font-weight:600;color:var(--accent);background:var(--accent-l);padding:2px 8px;border-radius:12px;white-space:nowrap;flex-shrink:0}
+.upcoming-title{flex:1;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upcoming-time{font-size:11px;color:var(--muted);flex-shrink:0}
 
 /* ── Toast ── */
 .toast-container{position:fixed;bottom:24px;right:24px;z-index:400;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
@@ -280,6 +337,11 @@ header{background:var(--surface);border-bottom:1px solid var(--border);padding:0
 .pattern-hint{background:var(--bg);border:1px solid var(--border);border-radius:var(--rs);padding:9px 12px;margin-top:6px;font-size:12px;color:var(--muted);display:flex;align-items:flex-start;gap:8px;line-height:1.6}
 .pattern-noun{display:inline-block;background:#E5E8EB;color:var(--text);border-radius:4px;padding:0 5px 1px;font-weight:600;font-size:11px}
 
+/* ── 000 tooltip ── */
+.pnoun-tip{position:relative;cursor:default}
+.pnoun-tip::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);background:#4B5563;color:#fff;border-radius:7px;padding:6px 11px;font-size:11px;font-weight:400;white-space:nowrap;z-index:200;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s}
+.pnoun-tip:hover::after{opacity:1}
+
 /* ── Responsive ── */
 @media(max-width:640px){
   header{padding:0 16px}.main{padding:16px}
@@ -288,12 +350,25 @@ header{background:var(--surface);border-bottom:1px solid var(--border);padding:0
   .type-options{grid-template-columns:1fr}
   .date-time-row{flex-direction:column}
   .date-time-row .form-group:last-child{flex:1}
-  .followup-row{grid-template-columns:1fr}
+  .followup-row{flex-direction:column}
   .stats-bar{gap:8px}
 }
 </style>
 </head>
 <body>
+<script>
+(function(){
+  if(localStorage.getItem('maf_newtab')==='off'){
+    window.__mafOff=true;
+    document.addEventListener('DOMContentLoaded',function(){
+      var root=document.getElementById('root');
+      if(!root)return;
+      root.style.cssText='height:100vh;display:flex;align-items:center;justify-content:center;';
+      root.innerHTML='<div style="text-align:center;font-family:-apple-system,BlinkMacSystemFont,sans-serif"><div style="font-size:36px;margin-bottom:12px">⚡</div><div style="font-size:16px;font-weight:700;color:#191F28;margin-bottom:6px">MyAfterFlow</div><p style="font-size:13px;color:#6B7684;margin-bottom:20px">새 탭 대체가 꺼져 있어요.</p><button onclick="localStorage.removeItem(\'maf_newtab\');location.reload()" style="padding:9px 20px;background:#3182F6;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600">다시 켜기</button></div>';
+    });
+  }
+})();
+</script>
 <div id="root"></div>
 <script src="app.js"></script>
 </body>
