@@ -267,7 +267,9 @@ header{background:var(--surface);border-bottom:1px solid var(--border);padding:0
 .user-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:var(--sh-md);z-index:300;min-width:210px}
 .user-dropdown-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px}
 .user-dropdown-email{font-size:11px;color:var(--muted);word-break:break-all;margin-bottom:12px}
-.user-dropdown-divider{height:1px;background:var(--border);margin-bottom:10px}
+.user-dropdown-divider{height:1px;background:var(--border);margin:8px 0}
+.user-dropdown-action{display:flex;align-items:center;gap:8px;width:100%;padding:7px 8px;border:none;background:none;border-radius:var(--rs);font-size:13px;color:var(--text);cursor:pointer;text-align:left;transition:background .12s;font-family:inherit}
+.user-dropdown-action:hover{background:var(--bg)}
 .template-arrow{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
 .template-arrow-icon{color:var(--green);font-weight:700}
 .template-actions{display:flex;gap:4px;flex-shrink:0}
@@ -364,7 +366,7 @@ header{background:var(--surface);border-bottom:1px solid var(--border);padding:0
       var root=document.getElementById('root');
       if(!root)return;
       root.style.cssText='height:100vh;display:flex;align-items:center;justify-content:center;';
-      root.innerHTML='<div style="text-align:center;font-family:-apple-system,BlinkMacSystemFont,sans-serif"><div style="font-size:36px;margin-bottom:12px">⚡</div><div style="font-size:16px;font-weight:700;color:#191F28;margin-bottom:6px">MyAfterFlow</div><p style="font-size:13px;color:#6B7684;margin-bottom:20px">새 탭 대체가 꺼져 있어요.</p><button onclick="localStorage.removeItem(\'maf_newtab\');location.reload()" style="padding:9px 20px;background:#3182F6;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600">다시 켜기</button></div>';
+      root.innerHTML='<div style="text-align:center;font-family:-apple-system,BlinkMacSystemFont,sans-serif"><div style="font-size:36px;margin-bottom:12px">⚡</div><div style="font-size:16px;font-weight:700;color:#191F28;margin-bottom:6px">MyAfterFlow</div><p style="font-size:13px;color:#6B7684;margin-bottom:20px">New tab override is off.</p><button onclick="localStorage.removeItem(\'maf_newtab\');location.reload()" style="padding:9px 20px;background:#3182F6;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600">Re-enable</button></div>';
     });
   }
 })();
